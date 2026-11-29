@@ -1,0 +1,448 @@
+{
+  "torch_version": "2.10.0+cu128",
+  "device": "cuda",
+  "hardware": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "scope": "Synthetic FP32 forward, backward, one SGD update and evaluation; no dataset training",
+  "results": [
+    {
+      "depth": 18,
+      "dataset": "imagenet",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          512,
+          7,
+          7
+        ]
+      },
+      "parameters": 11689512,
+      "seconds": 0.728,
+      "peak_allocated_mib": 172.0,
+      "status": "passed"
+    },
+    {
+      "depth": 34,
+      "dataset": "imagenet",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          64,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          128,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          256,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          512,
+          7,
+          7
+        ]
+      },
+      "parameters": 21797672,
+      "seconds": 0.087,
+      "peak_allocated_mib": 289.1,
+      "status": "passed"
+    },
+    {
+      "depth": 50,
+      "dataset": "imagenet",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          2048,
+          7,
+          7
+        ]
+      },
+      "parameters": 25557032,
+      "seconds": 0.21,
+      "peak_allocated_mib": 357.6,
+      "status": "passed"
+    },
+    {
+      "depth": 101,
+      "dataset": "imagenet",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          2048,
+          7,
+          7
+        ]
+      },
+      "parameters": 44549160,
+      "seconds": 0.222,
+      "peak_allocated_mib": 578.4,
+      "status": "passed"
+    },
+    {
+      "depth": 152,
+      "dataset": "imagenet",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          2048,
+          7,
+          7
+        ]
+      },
+      "parameters": 60192808,
+      "seconds": 0.3,
+      "peak_allocated_mib": 764.1,
+      "status": "passed"
+    },
+    {
+      "depth": 18,
+      "dataset": "cifar10",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        10
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          64,
+          32,
+          32
+        ],
+        "layer2": [
+          2,
+          128,
+          16,
+          16
+        ],
+        "layer3": [
+          2,
+          256,
+          8,
+          8
+        ],
+        "layer4": [
+          2,
+          512,
+          4,
+          4
+        ]
+      },
+      "parameters": 11173962,
+      "seconds": 0.071,
+      "peak_allocated_mib": 163.1,
+      "status": "passed"
+    },
+    {
+      "depth": 34,
+      "dataset": "cifar10",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        10
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          64,
+          32,
+          32
+        ],
+        "layer2": [
+          2,
+          128,
+          16,
+          16
+        ],
+        "layer3": [
+          2,
+          256,
+          8,
+          8
+        ],
+        "layer4": [
+          2,
+          512,
+          4,
+          4
+        ]
+      },
+      "parameters": 21282122,
+      "seconds": 0.133,
+      "peak_allocated_mib": 278.8,
+      "status": "passed"
+    },
+    {
+      "depth": 50,
+      "dataset": "cifar10",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        10
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          32,
+          32
+        ],
+        "layer2": [
+          2,
+          512,
+          16,
+          16
+        ],
+        "layer3": [
+          2,
+          1024,
+          8,
+          8
+        ],
+        "layer4": [
+          2,
+          2048,
+          4,
+          4
+        ]
+      },
+      "parameters": 23520842,
+      "seconds": 0.154,
+      "peak_allocated_mib": 306.5,
+      "status": "passed"
+    },
+    {
+      "depth": 101,
+      "dataset": "cifar10",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        10
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          32,
+          32
+        ],
+        "layer2": [
+          2,
+          512,
+          16,
+          16
+        ],
+        "layer3": [
+          2,
+          1024,
+          8,
+          8
+        ],
+        "layer4": [
+          2,
+          2048,
+          4,
+          4
+        ]
+      },
+      "parameters": 42512970,
+      "seconds": 0.199,
+      "peak_allocated_mib": 525.1,
+      "status": "passed"
+    },
+    {
+      "depth": 152,
+      "dataset": "cifar10",
+      "variant": "v1.5",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        10
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          32,
+          32
+        ],
+        "layer2": [
+          2,
+          512,
+          16,
+          16
+        ],
+        "layer3": [
+          2,
+          1024,
+          8,
+          8
+        ],
+        "layer4": [
+          2,
+          2048,
+          4,
+          4
+        ]
+      },
+      "parameters": 58156618,
+      "seconds": 0.363,
+      "peak_allocated_mib": 703.8,
+      "status": "passed"
+    },
+    {
+      "depth": 50,
+      "dataset": "imagenet",
+      "variant": "v1",
+      "batch_size": 2,
+      "output_shape": [
+        2,
+        1000
+      ],
+      "stage_shapes": {
+        "layer1": [
+          2,
+          256,
+          56,
+          56
+        ],
+        "layer2": [
+          2,
+          512,
+          28,
+          28
+        ],
+        "layer3": [
+          2,
+          1024,
+          14,
+          14
+        ],
+        "layer4": [
+          2,
+          2048,
+          7,
+          7
+        ]
+      },
+      "parameters": 25557032,
+      "seconds": 0.114,
+      "peak_allocated_mib": 348.7,
+      "status": "passed"
+    }
+  ]
+}

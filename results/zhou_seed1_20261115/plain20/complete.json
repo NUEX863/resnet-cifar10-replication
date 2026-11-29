@@ -1,0 +1,21 @@
+{
+  "step": 64000,
+  "final": {
+    "epoch": 164,
+    "step": 64000,
+    "lr": 0.0010000000000000002,
+    "online_train_count": 34176,
+    "online_train_error": 1.1177434456928839,
+    "online_train_loss": 0.03505063673816203,
+    "train_count": 50000,
+    "train_wrong": 244,
+    "train_error": 0.488,
+    "train_loss": 0.01816549015045166,
+    "test_count": 10000,
+    "test_wrong": 926,
+    "test_error": 9.26,
+    "test_loss": 0.39830130167007444,
+    "seconds": 7.774332000000868,
+    "peak_gpu_mb": 458.05517578125
+  }
+}
