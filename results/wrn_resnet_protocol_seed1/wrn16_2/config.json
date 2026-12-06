@@ -1,0 +1,101 @@
+{
+  "model": "WRN-16-2",
+  "width": 2,
+  "recipe": {
+    "protocol": "WRN16-ResNet-64k-seed1-v3",
+    "depth": 16,
+    "available_widths": [
+      2,
+      4,
+      6,
+      8
+    ],
+    "default_widths": [
+      2,
+      4
+    ],
+    "num_classes": 10,
+    "dropout": 0.0,
+    "steps": 64000,
+    "batch_size": 128,
+    "eval_batch_size": 256,
+    "seed": 1,
+    "optimizer": "SGD",
+    "learning_rate": 0.1,
+    "milestones_completed_updates": [
+      32000,
+      48000
+    ],
+    "learning_rate_factor": 0.1,
+    "momentum": 0.9,
+    "dampening": 0.0,
+    "nesterov": false,
+    "weight_decay": 0.0001,
+    "reset_momentum_at_milestones": false,
+    "train_drop_last": false,
+    "preprocessing": {
+      "method": "subtract_training_pixel_mean",
+      "input_units": "RGB 0..255",
+      "mean_fit_split": "train",
+      "mean_shape": [
+        32,
+        32,
+        3
+      ],
+      "mean_dtype": "float32",
+      "padding": "zero",
+      "padding_pixels": 4,
+      "horizontal_flip_probability": 0.5,
+      "crop_size": 32,
+      "test_augmentation": false
+    },
+    "augmentation": "RGB 0..255 minus training pixel mean, zero pad 4, horizontal flip p=0.5, random crop 32",
+    "precision": "FP32; TF32 disabled",
+    "primary_score": "test error after exactly 64000 updates; no test-based checkpoint selection",
+    "paper_reference_context": "Published GCN/ZCA scores are not same-recipe targets for this pixel-mean adaptation."
+  },
+  "params": 691674,
+  "preprocessing_sha256": "e46eebd83ff558e4f63fad0001e2efa5f085bf7bffaa6b133411097813d614f6",
+  "input_manifest": {
+    "preprocessing": {
+      "method": "subtract_training_pixel_mean",
+      "input_units": "RGB 0..255",
+      "mean_fit_split": "train",
+      "mean_shape": [
+        32,
+        32,
+        3
+      ],
+      "mean_dtype": "float32",
+      "padding": "zero",
+      "padding_pixels": 4,
+      "horizontal_flip_probability": 0.5,
+      "crop_size": 32,
+      "test_augmentation": false
+    },
+    "mean_sha256": "491000eaf08bdc45c536a60ff72c621ae29fd5a178f9eac069bc88aff30b9aeb",
+    "raw_files": {
+      "data_batch_1": "54636561a3ce25bd3e19253c6b0d8538147b0ae398331ac4a2d86c6d987368cd",
+      "data_batch_2": "766b2cef9fbc745cf056b3152224f7cf77163b330ea9a15f9392beb8b89bc5a8",
+      "data_batch_3": "0f00d98ebfb30b3ec0ad19f9756dc2630b89003e10525f5e148445e82aa6a1f9",
+      "data_batch_4": "3f7bb240661948b8f4d53e36ec720d8306f5668bd0071dcb4e6c947f78e9682b",
+      "data_batch_5": "d91802434d8376bbaeeadf58a737e3a1b12ac839077e931237e0dcd43adcb154",
+      "test_batch": "f53d8d457504f7cff4ea9e021afcf0e0ad8e24a91f3fc42091b8adef61157831"
+    }
+  },
+  "source_hashes": {
+    "src/wide_resnet.py": "a1eb4ed47f0d29ee3e58226552f892504017d7f43cff5e294e4c9bbd43babbf4",
+    "src/wrn_data.py": "e019a8a7b404c3e54492ff27fb1b30fb2dc5a68a446b58c54e78054741824dbe",
+    "src/wrn_utils.py": "84abf799ad998edbfc367d04535a3be2dc98b4f3a33aed63a1d6686f0f5bcabc",
+    "scripts/train_wrn.py": "74870c80407ae3e7533236723a11445cd12c1810504c1a4e1c4d390f07cc0886",
+    "configs/wrn_cifar10.json": "20c106aab166bd9baea7c6b7f9953f29d811103860a110f8c2e5736edf17c54d"
+  },
+  "reference_manifest_sha256": "cfeaaa4ed5a4988394738b41782c470321eaf43e1a585bfef22993b1cfdc050c",
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "device": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "python": "3.11.17",
+  "checkpoint": "D:\\02skills\\00master_lessons\\01MLTools\\final-pre\\uploadtogithub\\checkpoints\\wrn_resnet_protocol_seed1\\1105d389208f\\wrn16_2\\last.pt",
+  "initialization": "Conv He fan_in normal; BN gamma U(0,1), beta=0; FC U(-1/sqrt(in),1/sqrt(in)), bias=0",
+  "data_rng": "Independent CPU generator, seeded once with seed 1; continuous permutation/augmentation draws as in baseline"
+}

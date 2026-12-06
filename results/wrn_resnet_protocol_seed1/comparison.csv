@@ -1,0 +1,6 @@
+﻿model,test_error,params,epoch,updates,complete,protocol,train_seconds,evaluation_seconds
+ResNet-20,8.2,269722,164,64000,True,Historical ResNet: pixel mean; 64k updates; seed 1,,
+ResNet-56,6.88,853018,164,64000,True,Historical ResNet: pixel mean; 64k updates; seed 1,,
+WRN-16-2,7.28,691674,164,64000,True,WRN16-ResNet-64k-seed1-v3,2629.850815600148,736.9133069000236
+WRN-16-4,5.74,2748890,164,64000,True,WRN16-ResNet-64k-seed1-v3,4867.695673800001,1732.2013364999148
+WRN-16-6,5.73,6172122,164,64000,True,WRN16-ResNet-64k-seed1-v3,11073.600316499957,4121.740243299966

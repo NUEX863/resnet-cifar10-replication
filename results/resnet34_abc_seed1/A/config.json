@@ -1,0 +1,30 @@
+{
+  "option": "A",
+  "seed": 1,
+  "steps": 64000,
+  "batch_size": 128,
+  "eval_batch_size": 128,
+  "lr": 0.1,
+  "milestones": [
+    32000,
+    48000
+  ],
+  "momentum": 0.9,
+  "weight_decay": 0.0001,
+  "torch": "2.10.0+cu128",
+  "cuda": "12.8",
+  "gpu": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "precision": "FP32; TF32 disabled; deterministic",
+  "params": 21108298,
+  "data_dir": "D:\\02skills\\00master_lessons\\01MLTools\\final-pre\\uploadtogithub\\data",
+  "output": "D:\\02skills\\00master_lessons\\01MLTools\\final-pre\\uploadtogithub\\results\\resnet34_abc_seed1",
+  "mean_sha256": "491000eaf08bdc45c536a60ff72c621ae29fd5a178f9eac069bc88aff30b9aeb",
+  "preprocessing": "RGB 0..255, training pixel mean, pad4/flip/crop32; unaugmented evaluation",
+  "sources": {
+    "src/resnet34_shortcuts.py": "b4b2b19d0d6de91d05d3cc9da547d64878e93163dbe1e1ac1349eac6006e6db0",
+    "src/resnet_family.py": "3733f371def8bf1a3c53934841c2f645bf751e2f6874e3299450f52b8daa2ba2",
+    "scripts/train_resnet34_abc.py": "541402d24f120c5f97f8921cb8f31b9ebb4cc385065653d8e50ab26ca4f4cbf5",
+    "scripts/zhou_cifar10_experiment.py": "2a560b77c2d91cf27046935786acfcca62a005fcf9feb5d3b2bb11a09d68eb35",
+    "scripts/zhou_plot_comparison.py": "65970f309f42fbe42b366c2acac557b7ffc53c9452f458effae2accc29ee9f67"
+  }
+}
