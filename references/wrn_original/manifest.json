@@ -1,0 +1,96 @@
+{
+  "repositories": {
+    "wide-residual-networks": {
+      "repository": "szagoruyko/wide-residual-networks",
+      "commit": "ae6d0d0561484172790c7a63c8ce6ade5a5a2914",
+      "files": [
+        "LICENSE",
+        "README.md",
+        "models/wide-resnet.lua",
+        "models/utils.lua",
+        "train.lua",
+        "scripts/train_cifar.sh",
+        "pytorch/resnet.py",
+        "pytorch/utils.py"
+      ]
+    },
+    "pylearn2": {
+      "repository": "lisa-lab/pylearn2",
+      "commit": "af81e5c362f0df4df85c3e54e23b2adeec026055",
+      "files": [
+        "LICENSE.txt",
+        "pylearn2/scripts/datasets/make_cifar10_gcn_whitened.py",
+        "pylearn2/expr/preprocessing.py",
+        "pylearn2/datasets/preprocessing.py",
+        "pylearn2/datasets/cifar10.py"
+      ]
+    }
+  },
+  "files": [
+    {
+      "path": "wide-residual-networks/LICENSE",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/LICENSE",
+      "sha256": "b7ba78b7ae649472cee75e68bd79113b08ad82a6edeb9fff5df7817bca63b991"
+    },
+    {
+      "path": "wide-residual-networks/README.md",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/README.md",
+      "sha256": "aff0692d047733e2a5872b5fefeb393e8fc7ba3753d7ea5ae74b96c817bb7f68"
+    },
+    {
+      "path": "wide-residual-networks/models/wide-resnet.lua",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/models/wide-resnet.lua",
+      "sha256": "c1c618a74d166ed13bb0d1057bb428a4b187cb7ce269db534dc5e54e3cb0a897"
+    },
+    {
+      "path": "wide-residual-networks/models/utils.lua",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/models/utils.lua",
+      "sha256": "f368ff6a0707041f8ff30ef32c0819eb5689999d4506957e878fec98e23373f7"
+    },
+    {
+      "path": "wide-residual-networks/train.lua",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/train.lua",
+      "sha256": "5566de13183728ef37d5efa625c22564cddbbb6cc1819e39a49a88e305529045"
+    },
+    {
+      "path": "wide-residual-networks/scripts/train_cifar.sh",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/scripts/train_cifar.sh",
+      "sha256": "2202580d9b28323e0a47631feda454aa8579777cdebc17c05277dee775ee48e3"
+    },
+    {
+      "path": "wide-residual-networks/pytorch/resnet.py",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/pytorch/resnet.py",
+      "sha256": "ed5c213b2c7b07c4f4fd359f754681da66cbb06291b1c05a03cf73eb2c5f0c27"
+    },
+    {
+      "path": "wide-residual-networks/pytorch/utils.py",
+      "url": "https://raw.githubusercontent.com/szagoruyko/wide-residual-networks/ae6d0d0561484172790c7a63c8ce6ade5a5a2914/pytorch/utils.py",
+      "sha256": "f8c1320221eba92d1cce2b281a878057f6ab07fb3371e12d6bda56323e6a0d31"
+    },
+    {
+      "path": "pylearn2/LICENSE.txt",
+      "url": "https://raw.githubusercontent.com/lisa-lab/pylearn2/af81e5c362f0df4df85c3e54e23b2adeec026055/LICENSE.txt",
+      "sha256": "7b80e9047fa3b2b657e6836bdfe1cbf702cb60c9ef572f8ae8401f18d9670035"
+    },
+    {
+      "path": "pylearn2/pylearn2/scripts/datasets/make_cifar10_gcn_whitened.py",
+      "url": "https://raw.githubusercontent.com/lisa-lab/pylearn2/af81e5c362f0df4df85c3e54e23b2adeec026055/pylearn2/scripts/datasets/make_cifar10_gcn_whitened.py",
+      "sha256": "47a2956543df0a25884b1878afee340a12a08ae62faf55138cb6b476abe75795"
+    },
+    {
+      "path": "pylearn2/pylearn2/expr/preprocessing.py",
+      "url": "https://raw.githubusercontent.com/lisa-lab/pylearn2/af81e5c362f0df4df85c3e54e23b2adeec026055/pylearn2/expr/preprocessing.py",
+      "sha256": "1199e61b2bae2fea8561526065a29bcc235cc24895f0bb526ec72bf29f0f258d"
+    },
+    {
+      "path": "pylearn2/pylearn2/datasets/preprocessing.py",
+      "url": "https://raw.githubusercontent.com/lisa-lab/pylearn2/af81e5c362f0df4df85c3e54e23b2adeec026055/pylearn2/datasets/preprocessing.py",
+      "sha256": "2363beabebfa26e01d3f25ad3c71b09c7a6c188c97fdc995ed7f1e5059fae08e"
+    },
+    {
+      "path": "pylearn2/pylearn2/datasets/cifar10.py",
+      "url": "https://raw.githubusercontent.com/lisa-lab/pylearn2/af81e5c362f0df4df85c3e54e23b2adeec026055/pylearn2/datasets/cifar10.py",
+      "sha256": "efe95f6e2910b2604900c6cc451c91a0f6f4d937ef6d84f5425b8e7b111f6c62"
+    }
+  ]
+}
