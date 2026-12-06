@@ -95,3 +95,75 @@ The [Plain-20](results/zhou_seed1_20261115/plain20/config.json), [Plain-56](resu
 **Group conclusion**
 
 At the shared budget of 64,000 updates, increasing the plain network depth from 20 to 56 layers raised training error from 0.488% to 7.254% and test error from 9.260% to 14.540%. This reproduces the degradation phenomenon: the deeper plain network also performed worse on the training set. With residual connections, increasing depth from 20 to 56 layers reduced training error from 0.306% to 0.010% and test error from 8.200% to 6.880%. These results show that residual connections improved optimization and enabled the deeper network to achieve lower training and test errors in this controlled CIFAR-10 run.
+
+**30 November–6 December 2026**
+
+**周子旺（2260031698）**
+
+Developed `scripts/plot_resnet34_abc.py` to compare the completed ResNet-34 A/B/C experiments. The script checks consistency between the saved configurations, epoch histories, final summaries and error counts before producing the figures. Added separate Top-1 and Top-5 panels for the final test errors, with error percentages and incorrect-image counts, and training-process plots showing both epochs and parameter updates. Saved the figures in PNG and SVG formats and compiled the results and conclusions below.
+
+**李霄汉（2260031896）**
+
+Checked the A/B/C implementations and completed the three CIFAR-10 training runs. Each model reached 64,000 parameter updates with 164 recorded epoch evaluations, including the final partial epoch at the update limit. Recorded Top-1 and Top-5 errors on all 50,000 training images and 10,000 test images, together with model configurations, parameter counts, epoch histories and final summaries. Checked that the three runs used matching training settings and that the reported percentages agree with the recorded incorrect-image counts.
+
+**Experiment configuration**
+
+The comparison uses the CIFAR-10 ResNet-34 architecture with 3/4/6/3 BasicBlocks and 64/128/256/512 stage channels. Option A uses parameter-free shortcuts with spatial subsampling and channel zero-padding when dimensions change. Option B uses projection shortcuts at the three dimension-changing blocks and identity shortcuts elsewhere. Option C uses projection shortcuts in all 16 blocks. The models have 21,108,298, 21,282,122 and 22,201,290 parameters respectively.
+
+All three runs use seed 1, matched main-branch initial parameters, matching data random seeds, batch size 128 and SGD with momentum 0.9 and weight decay 0.0001. The learning rate starts at 0.1 and drops to 0.01 and 0.001 after 32,000 and 48,000 updates. Results are taken from the final checkpoint at 64,000 updates, using single-view evaluation on the full test set. The saved [A configuration](results/resnet34_abc_seed1/A/config.json), [B configuration](results/resnet34_abc_seed1/B/config.json) and [C configuration](results/resnet34_abc_seed1/C/config.json) document the settings; their adjacent `history.json` files contain the epoch-level measurements. The [final summary](results/resnet34_abc_seed1/SUMMARY.md) records the completed comparison.
+
+**Final test results**
+
+ResNet-34A achieved a Top-1 error of 6.10% and a Top-5 error of 0.21%, corresponding to 610 and 21 incorrect images out of 10,000. ResNet-34B achieved 5.67% and 0.22%, corresponding to 567 and 22 incorrect images. ResNet-34C achieved 5.55% and 0.16%, corresponding to 555 and 16 incorrect images.
+
+The following figure presents Top-1 and Top-5 errors in separate panels, each with a zero-based vertical axis. Lower values indicate better performance.
+
+![ResNet-34 A/B/C final Top-1 and Top-5 test errors](results/resnet34_abc_seed1/figures/final_test_errors.png)
+
+The training-process figure uses distinct colors and line styles for A, B and C. The lower horizontal axis shows epochs and the upper axis shows parameter updates. Dotted vertical lines mark the learning-rate reductions. The displayed ranges are 0–20% for Top-1 and 0–3% for Top-5; early values above these ranges are outside the view. The curves show the recorded measurements without smoothing or point markers.
+
+![ResNet-34 A/B/C Top-1 and Top-5 test errors during training](results/resnet34_abc_seed1/figures/test_error_curves.png)
+
+**Group conclusion**
+
+In this controlled CIFAR-10 run, projection-shortcut models B and C achieved lower final Top-1 test errors than zero-padding model A. Moving from A to B reduced Top-1 error by 0.43 percentage points, or 43 test images. Model C achieved the lowest final errors on both metrics: compared with A, it reduced Top-1 error by 0.55 percentage points and Top-5 error by 0.05 percentage points, corresponding to 55 and 5 fewer incorrect images.
+
+Compared with B, C used 919,168 additional parameters and reduced Top-1 error by 0.12 percentage points and Top-5 error by 0.06 percentage points. B therefore offers a balance between parameter count and Top-1 performance, while C provides the strongest final accuracy in this run. A and B had nearly identical Top-5 results, differing by one test image. These conclusions describe the measured final-checkpoint results for seed 1 on CIFAR-10.
+
+**Wide Residual Networks extension**
+
+**周子旺（2260031698）**
+
+Implemented the Wide Residual Network model, CIFAR-10 input pipeline, training configuration, checkpoint recovery and result-reporting scripts. Prepared the completed WRN-16-2, WRN-16-4 and WRN-16-6 comparisons using B(3,3) preactivation blocks without dropout. Matched the input preprocessing, optimizer, learning-rate schedule, update budget and random seed to the existing ResNet-20 and ResNet-56 experiments. Compiled the final test-error and parameter-count comparison, generated paired learning-curve figures, and analyzed the accuracy and computational cost of increasing width.
+
+**李霄汉（2260031896）**
+
+Checked the WRN implementation and experiment configuration and completed the WRN-16-2, WRN-16-4 and WRN-16-6 runs on the RTX 3060 Laptop GPU. Each model completed 64,000 parameter updates, covering 163 full epochs and part of epoch 164. Recorded evaluations of all 50,000 training images and 10,000 test images, together with configurations, epoch histories, parameter counts, runtime measurements and checkpoints. Checked the final incorrect-image counts and consolidated the measured results for the group comparison.
+
+**Extension configuration**
+
+Each WRN uses a 3 × 3, 16-channel stem and three stages containing two residual blocks each. Every block contains two 3 × 3 convolutions with the WRN preactivation ordering. The stage widths are 16k, 32k and 64k: 32/64/128 for k=2, 64/128/256 for k=4, and 96/192/384 for k=6. Projection shortcuts align changing dimensions. The network ends with batch normalization, ReLU, global average pooling and a 10-class classifier. No dropout is used.
+
+The completed models share seed 1, batch size 128, SGD with momentum 0.9 and weight decay 0.0001, with Nesterov disabled. The learning rate is 0.1 for updates 1–32,000, 0.01 for updates 32,001–48,000 and 0.001 for updates 48,001–64,000. Momentum is preserved across learning-rate changes, and the last small batch of each full epoch is retained. Inputs subtract the training-set per-pixel RGB mean; training augmentation uses four-pixel zero padding, random horizontal flips and 32 × 32 crops. Evaluation uses unaugmented images. The primary result is the final checkpoint after exactly 64,000 updates.
+
+The [shared WRN configuration](configs/wrn_cifar10.json), [experiment specification](docs/WRN_EXPERIMENT.md) and [run instructions](docs/WRN_RUN.md) document the implementation. The saved [WRN-16-2](results/wrn_resnet_protocol_seed1/wrn16_2/config.json), [WRN-16-4](results/wrn_resnet_protocol_seed1/wrn16_4/config.json) and [WRN-16-6](results/wrn_resnet_protocol_seed1/wrn16_6/config.json) configurations and adjacent `history.json` files record the completed runs. The [comparison CSV](results/wrn_resnet_protocol_seed1/comparison.csv) and [result summary](results/wrn_resnet_protocol_seed1/SUMMARY.md) contain the final measurements.
+
+**Extension results**
+
+WRN-16-2 achieved a test error of 7.28% with 691,674 parameters, WRN-16-4 achieved 5.74% with 2,748,890 parameters, and WRN-16-6 achieved 5.73% with 6,172,122 parameters. The existing ResNet-20 and ResNet-56 baselines achieved 8.20% and 6.88% with 269,722 and 853,018 parameters respectively. All five results use 64,000 updates and evaluation on the complete 10,000-image test set.
+
+![Completed WRN and ResNet test-error and parameter-count comparison](results/wrn_resnet_protocol_seed1/figures/comparison_table.png)
+
+The paired learning curves compare k=2 with k=4 and k=4 with k=6. Each panel contains two curves with distinct colors and line styles, without point markers. The horizontal axes show parameter updates and epoch equivalents; vertical dotted lines mark learning-rate reductions. The 0–20% vertical range highlights the later training behavior, with full measurements retained in the saved histories.
+
+![Completed WRN width comparisons during training](results/wrn_resnet_protocol_seed1/figures/test_curves_completed.png)
+
+![Parameter count versus final test error for completed models](results/wrn_resnet_protocol_seed1/figures/parameters_vs_error.png)
+
+Recorded training plus evaluation took approximately 56.11 minutes for WRN-16-2, 110.00 minutes for WRN-16-4 and 253.26 minutes for WRN-16-6. These durations exclude initial data loading and checkpoint-writing overhead.
+
+**Extension conclusion**
+
+Increasing the width factor from 2 to 4 reduced final test error by 1.54 percentage points, corresponding to 154 fewer incorrect test images. Increasing it from 4 to 6 reduced error by a further 0.01 percentage points, corresponding to one image, while requiring approximately 2.25 times as many parameters and 2.30 times the recorded training-plus-evaluation time. WRN-16-4 therefore provided a useful balance between accuracy and cost among the completed wider models; WRN-16-6 recorded the lowest test error, with nearly identical accuracy.
+
+Compared with ResNet-56, WRN-16-4 and WRN-16-6 reduced test error by 1.14 and 1.15 percentage points respectively. Together, the shortcut study and width extension show that shortcut design and network width are meaningful design choices for CIFAR-10 classification. These conclusions describe the completed seed-1 experiments. The WRN width comparison holds the block design and training recipe fixed; comparisons with the original ResNet models also involve their respective block and initialization designs.

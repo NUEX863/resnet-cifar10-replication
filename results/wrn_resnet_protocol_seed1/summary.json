@@ -1,0 +1,134 @@
+{
+  "latest": [
+    {
+      "model": "ResNet-20",
+      "test_error": 8.2,
+      "params": 269722,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "Historical ResNet: pixel mean; 64k updates; seed 1"
+    },
+    {
+      "model": "ResNet-56",
+      "test_error": 6.88,
+      "params": 853018,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "Historical ResNet: pixel mean; 64k updates; seed 1"
+    },
+    {
+      "model": "WRN-16-2",
+      "test_error": 7.28,
+      "params": 691674,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 2629.850815600148,
+      "evaluation_seconds": 736.9133069000236
+    },
+    {
+      "model": "WRN-16-4",
+      "test_error": 5.74,
+      "params": 2748890,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 4867.695673800001,
+      "evaluation_seconds": 1732.2013364999148
+    },
+    {
+      "model": "WRN-16-6",
+      "test_error": 5.73,
+      "params": 6172122,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 11073.600316499957,
+      "evaluation_seconds": 4121.740243299966
+    }
+  ],
+  "completed_only": [
+    {
+      "model": "ResNet-20",
+      "test_error": 8.2,
+      "params": 269722,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "Historical ResNet: pixel mean; 64k updates; seed 1"
+    },
+    {
+      "model": "ResNet-56",
+      "test_error": 6.88,
+      "params": 853018,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "Historical ResNet: pixel mean; 64k updates; seed 1"
+    },
+    {
+      "model": "WRN-16-2",
+      "test_error": 7.28,
+      "params": 691674,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 2629.850815600148,
+      "evaluation_seconds": 736.9133069000236
+    },
+    {
+      "model": "WRN-16-4",
+      "test_error": 5.74,
+      "params": 2748890,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 4867.695673800001,
+      "evaluation_seconds": 1732.2013364999148
+    },
+    {
+      "model": "WRN-16-6",
+      "test_error": 5.73,
+      "params": 6172122,
+      "epoch": 164,
+      "updates": 64000,
+      "complete": true,
+      "protocol": "WRN16-ResNet-64k-seed1-v3",
+      "train_seconds": 11073.600316499957,
+      "evaluation_seconds": 4121.740243299966
+    }
+  ],
+  "sources": {
+    "resnet20": {
+      "result": "D:\\02skills\\00master_lessons\\01MLTools\\final-pre\\uploadtogithub\\results\\zhou_seed1_20261115\\resnet20\\complete.json",
+      "sha256": "369ae1f985bbba9327c78d38319513701aa78ec4719aa11c4bd626bc1eb552ce",
+      "config_sha256": "30033ad9db2ffeab5a274eec5ac1c9c75ba9d400ece36e8030ff5c7732b95233",
+      "parameter_source": "Original CIFAR-10 architecture: src/resnet.py"
+    },
+    "resnet56": {
+      "result": "D:\\02skills\\00master_lessons\\01MLTools\\final-pre\\uploadtogithub\\results\\zhou_seed1_20261115\\resnet56\\complete.json",
+      "sha256": "7f453feb40b8de1b0b406f37a0b6ec3c1ce52ed89b0c3c97f1b924f4f61ffb32",
+      "config_sha256": "a6f3c504b29f11dd2a84cc745d53c31d32628c13cd1d7082bff1f76fd8dd0bdb",
+      "parameter_source": "Original CIFAR-10 architecture: src/resnet.py"
+    },
+    "WRN-16-2": {
+      "history_sha256": "40b1e3ef6973093e61c176dc99c121b3adb3122e93d0fd8ce5d71721adbe75b8",
+      "config_sha256": "f6df5dc0e1906a9d61a9cfb1089b6fadf86e3227fbe42a18a51de2f52a80e06d"
+    },
+    "WRN-16-4": {
+      "history_sha256": "256c6cf47fd5d71eb86a819d806369e22254af026800afca13654235e34cdb5b",
+      "config_sha256": "3a806bcaca8a7c4fc39666b16ad2eb6edb4471575dedc09d90dfa8f2e1e8f953"
+    },
+    "WRN-16-6": {
+      "history_sha256": "60b01acd73391ac685a27670614a548798f0dc71aa995ffbeef5f4793360341c",
+      "config_sha256": "eec41e7906357a8948e9a57ad05fd928ec175a69811e60dcb510df713e8f781d"
+    }
+  }
+}
