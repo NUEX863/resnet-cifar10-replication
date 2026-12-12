@@ -1,5 +1,15 @@
 # ResNet on CIFAR-10 | Group 9 weekly progress
 
+## Completed experiment results
+
+See the [result index](results/README.md) for both completed seed-1 runs, their
+hardware, training scripts, configurations and final errors. Each of the four
+models completed 64,000 updates in each run. The RTX 5080 run is stored in
+[`results/seed1`](results/seed1/RESULTS.md); the RTX 3060 run is stored in
+[`results/zhou_seed1_20261115`](results/zhou_seed1_20261115/).
+The weekly results below retain their original experiment context. These are
+two separately recorded runs with seed 1, not a multi-seed aggregate.
+
 **2–8 November 2026**
 
 ### 周子旺（2260031698）
