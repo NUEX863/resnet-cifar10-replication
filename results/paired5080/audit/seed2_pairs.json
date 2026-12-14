@@ -1,0 +1,78 @@
+{
+  "wrong_only_20": 379,
+  "wrong_only_56": 475,
+  "both_wrong": 442,
+  "both_correct": 8704,
+  "class_mistakes": [
+    {
+      "label": "airplane",
+      "resnet20": 60,
+      "resnet56": 83,
+      "plain20": 71,
+      "plain56": 92
+    },
+    {
+      "label": "automobile",
+      "resnet20": 44,
+      "resnet56": 38,
+      "plain20": 34,
+      "plain56": 51
+    },
+    {
+      "label": "bird",
+      "resnet20": 121,
+      "resnet56": 133,
+      "plain20": 135,
+      "plain56": 191
+    },
+    {
+      "label": "cat",
+      "resnet20": 171,
+      "resnet56": 208,
+      "plain20": 206,
+      "plain56": 248
+    },
+    {
+      "label": "deer",
+      "resnet20": 67,
+      "resnet56": 76,
+      "plain20": 72,
+      "plain56": 151
+    },
+    {
+      "label": "dog",
+      "resnet20": 135,
+      "resnet56": 152,
+      "plain20": 146,
+      "plain56": 213
+    },
+    {
+      "label": "frog",
+      "resnet20": 57,
+      "resnet56": 56,
+      "plain20": 58,
+      "plain56": 95
+    },
+    {
+      "label": "horse",
+      "resnet20": 65,
+      "resnet56": 65,
+      "plain20": 61,
+      "plain56": 103
+    },
+    {
+      "label": "ship",
+      "resnet20": 50,
+      "resnet56": 49,
+      "plain20": 51,
+      "plain56": 64
+    },
+    {
+      "label": "truck",
+      "resnet20": 51,
+      "resnet56": 57,
+      "plain20": 49,
+      "plain56": 77
+    }
+  ]
+}

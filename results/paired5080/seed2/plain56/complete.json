@@ -1,0 +1,16 @@
+{
+  "step": 64000,
+  "final": {
+    "epoch": 164,
+    "step": 64000,
+    "lr": 0.0010000000000000002,
+    "online_train_error": 4.032069288389513,
+    "online_train_loss": 0.11816336242447185,
+    "train_error": 2.506,
+    "train_loss": 0.0764497119140625,
+    "test_error": 12.85,
+    "test_loss": 0.4795763671875,
+    "seconds": 16.864789100000053,
+    "shared_peak_allocated_mib": 2443.15185546875
+  }
+}

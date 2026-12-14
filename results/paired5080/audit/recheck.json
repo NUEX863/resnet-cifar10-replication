@@ -1,0 +1,134 @@
+[
+  {
+    "seed": 2,
+    "model": "resnet20",
+    "step": 64000,
+    "checkpoint_sha256": "c1f7375ca8351236bd0fb73109007353babe048daf537b7203c9d0b7ecd7ff8e",
+    "test_count": 10000,
+    "wrong": 821,
+    "test_error": 8.21,
+    "logged": 8.21,
+    "match": true
+  },
+  {
+    "seed": 2,
+    "model": "resnet56",
+    "step": 64000,
+    "checkpoint_sha256": "4fc5de110d942a470fa6cc7516439790c9c732303bc031a24a585e5db17a1bcc",
+    "test_count": 10000,
+    "wrong": 917,
+    "test_error": 9.17,
+    "logged": 9.17,
+    "match": true
+  },
+  {
+    "seed": 2,
+    "model": "plain20",
+    "step": 64000,
+    "checkpoint_sha256": "05e997bd9d1cf768c95587a4b15fdc3b26ee45aff2a2a66369ee782d333fd160",
+    "test_count": 10000,
+    "wrong": 883,
+    "test_error": 8.83,
+    "logged": 8.83,
+    "match": true
+  },
+  {
+    "seed": 2,
+    "model": "plain56",
+    "step": 64000,
+    "checkpoint_sha256": "07f98fc83fd84774c0f4d24f12bc0af6557530bfbf0cda9ff3caf75fed0cd44f",
+    "test_count": 10000,
+    "wrong": 1285,
+    "test_error": 12.85,
+    "logged": 12.85,
+    "match": true
+  },
+  {
+    "seed": 3,
+    "model": "resnet20",
+    "step": 64000,
+    "checkpoint_sha256": "b6a8f6b0cdc686db75253a0d4ebd177482c4664bab76b143b0cff720913c7330",
+    "test_count": 10000,
+    "wrong": 816,
+    "test_error": 8.16,
+    "logged": 8.16,
+    "match": true
+  },
+  {
+    "seed": 3,
+    "model": "resnet56",
+    "step": 64000,
+    "checkpoint_sha256": "43b149d44667eb80dd9baf705c386e105975e3234f2b2cb9c1074079f17236aa",
+    "test_count": 10000,
+    "wrong": 699,
+    "test_error": 6.99,
+    "logged": 6.99,
+    "match": true
+  },
+  {
+    "seed": 3,
+    "model": "plain20",
+    "step": 64000,
+    "checkpoint_sha256": "ea1149e71ff1ac7d406fdb2116421824b2dc285747aa6662e8af14994f96afc2",
+    "test_count": 10000,
+    "wrong": 939,
+    "test_error": 9.39,
+    "logged": 9.39,
+    "match": true
+  },
+  {
+    "seed": 3,
+    "model": "plain56",
+    "step": 64000,
+    "checkpoint_sha256": "9a5d33cf2bf0a2028a87969f2fdb7c14b63b61a89522fed3cac86dbb382872a0",
+    "test_count": 10000,
+    "wrong": 1476,
+    "test_error": 14.76,
+    "logged": 14.76,
+    "match": true
+  },
+  {
+    "seed": 1,
+    "model": "resnet20",
+    "step": 64000,
+    "checkpoint_sha256": "c853fc0786f9bd7511de2dc0959ebdbdd86e136d7280a415b4230f7d004df89c",
+    "test_count": 10000,
+    "wrong": 891,
+    "test_error": 8.91,
+    "logged": 8.91,
+    "match": true
+  },
+  {
+    "seed": 1,
+    "model": "resnet56",
+    "step": 64000,
+    "checkpoint_sha256": "3e26d0ca015b0e052ae56a9e7247cfc4235f881f549e372a85cf7fde19d094cb",
+    "test_count": 10000,
+    "wrong": 680,
+    "test_error": 6.8,
+    "logged": 6.8,
+    "match": true
+  },
+  {
+    "seed": 1,
+    "model": "plain20",
+    "step": 64000,
+    "checkpoint_sha256": "d52a6699a4817ecec9e3f5093802664b87281d8015bd96eee557e3fa9ffcf12a",
+    "test_count": 10000,
+    "wrong": 938,
+    "test_error": 9.38,
+    "logged": 9.38,
+    "match": true
+  },
+  {
+    "seed": 1,
+    "model": "plain56",
+    "step": 64000,
+    "checkpoint_sha256": "ad2644931b3d58a303cfc53de589c8083580dbb8639ce430e6fb2c581b81cf54",
+    "test_count": 10000,
+    "wrong": 1382,
+    "test_error": 13.82,
+    "logged": 13.82,
+    "match": true
+  }
+]
