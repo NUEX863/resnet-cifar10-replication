@@ -8,8 +8,8 @@ The default queue remains 2, then 4; additional widths require an explicit argum
 Formal training is started by the user. Small synthetic checks are separate from
 full CIFAR-10 experiments.
 
-周子旺（2260031698） prepares code, scripts and result analysis.
-李霄汉（2260031896） checks the implementation and runs the experiments.
+周子旺（2260031698） implemented the WRN pipeline, ran all RTX 3060 experiments and analyzed the results.
+李霄汉（2260031896） checked the implementation, configurations and error counts.
 
 ## Reference version
 

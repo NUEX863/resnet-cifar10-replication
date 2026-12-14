@@ -1,4 +1,62 @@
-# ResNet on CIFAR-10 | Group 9 weekly progress
+# Replicating residual learning on CIFAR-10
+
+MIAE01, Group 9. We tested whether adding depth raised training error in plain networks and whether residual shortcuts changed that trend. Our reference is [He et al., CVPR 2016](https://arxiv.org/pdf/1512.03385), Section 4.2, Figures 1 and 6 and Table 6.
+
+## Results on 14 December 2026
+
+Each model received 64,000 SGD updates and 164 full-split evaluations. We report the last checkpoint, including the final partial epoch. All numbers in the table are test errors in percent. The last column is a separate run and does not enter the 5080 mean or sample standard deviation.
+
+| Model | 5080 seed 1 | 5080 seed 2 | 5080 seed 3 | 5080 mean ± SD | 3060 seed 1 |
+|---|---:|---:|---:|---:|---:|
+| Plain-20 | 9.38 | 8.83 | 9.39 | 9.20 ± 0.32 | 9.26 |
+| Plain-56 | 13.82 | 12.85 | 14.76 | 13.81 ± 0.96 | 14.54 |
+| ResNet-20 | 8.91 | 8.21 | 8.16 | 8.43 ± 0.42 | 8.20 |
+| ResNet-56 | 6.80 | 9.17 | 6.99 | 7.65 ± 1.32 | 6.88 |
+
+Plain-56 had higher training error than Plain-20 in every run. At 56 layers, shortcuts reduced mean test error on the 5080 by 6.16 percentage points. The benefit of increasing ResNet depth varied. ResNet-56 beat ResNet-20 in seeds 1 and 3. In seed 2 it fit the training images better but made 96 additional test mistakes. Reloading all twelve final 5080 checkpoints with the original test loader reproduced every recorded test count.
+
+![Change in test error from ResNet-20 to ResNet-56 over the final 42 evaluations](results/paired5080/figures/delta.png)
+
+[5080 seed 1](results/seed1) / [seed 2](results/paired5080/seed2) / [seed 3](results/paired5080/seed3) / [mean, SD and paired changes](results/paired5080/mean_and_sd.csv) / [test count checks](results/paired5080/audit) / [3060 seed 1](results/zhou_seed1_20261115)
+
+[ResNet-34 shortcut study](results/resnet34_abc_seed1/SUMMARY.md) and [WRN width study](results/wrn_resnet_protocol_seed1/SUMMARY.md) used the 3060 and seed 1. Their results describe a single run per model.
+
+## Verify the records
+
+Run `python scripts/verify_results.py` from the repository root with Python 3.10 or later. This CPU-only check needs no downloads or third-party packages. It recomputes the summary from all three seeds, checks the 3060 records and extensions, and reconciles the paired counts. Expect 22 complete histories and 12 matching 5080 test counts. The underlying checkpoint evaluation requires local weights. Its saved output is under [audit](results/paired5080/audit).
+
+## Reproduce the main experiment
+
+For the original 5080 environment use a CUDA-capable NVIDIA GPU and run the following commands from the project root. The 3060 used Python 3.11.17 and [its pinned packages](requirements.txt).
+
+```sh
+conda create -n resnet5080 python=3.11.18 -y
+conda activate resnet5080
+python -m pip install -r requirements-5080.txt
+python -m scripts.prepare_data --data-dir data
+python -m scripts.train_comparison --data-dir data --seed 1 --workers 4 --output checkpoints/repeat/seed1 --resume
+python -m scripts.train_comparison --data-dir data --seed 2 --workers 4 --output checkpoints/repeat/seed2 --resume
+python -m scripts.train_comparison --data-dir data --seed 3 --workers 4 --output checkpoints/repeat/seed3 --resume
+```
+
+This downloads the official CIFAR-10 split and trains from random initialization. Each output directory receives per-model config, history and completion JSON, a CSV summary and a comparison plot. The ordinary seed 1 run took about 10.5 hours for four models on the 5080, including evaluations. The commands above use the original trainer for every seed and keep reruns separate from measured results. See the [protocol](docs/EXPERIMENT_PROTOCOL.md) for batch size, learning-rate changes and checkpoint behavior.
+
+For the recorded seeds 2 and 3 we ran two independent models concurrently on one RTX 5080 Laptop GPU. They shared read-only inputs and reproduced four workers’ random streams. We used CUDA graph replay and introduced pauses from ResNet-20 epoch 68 onward. The paired run took about 4 hours 26 minutes including the restart. Time and memory are shared across both seeds. The original and accelerated trainers matched the first two epochs for all four seed 1 models and seven epochs of Plain-20 for seed 2. Full-run bitwise equivalence remains untested.
+
+The [original training sources](https://github.com/NUEX863/resnet-cifar10-replication/tree/a03ca957b415dd98c24fcb85fcdbf9343d5d0b2e/scripts) preserve the exact script bytes used for the recorded runs. For a new paired run on a matching Windows 5080 setup, prepare the data above and run `python -m scripts.pace_paired_5080`. This uses pauses throughout and writes to `checkpoints/paired5080-repeat`. It aggregates the two new seeds with the saved 5080 seed 1. The [measurement protocol](docs/EXPERIMENT_PROTOCOL.md) describes historical paths and versions. No data or weights are included.
+
+## Contributions
+
+- Xiaohan Li (李霄汉, 2260031896) implemented the initial ResNet-20 and training pipeline, ran the RTX 5080 experiments for seeds 1–3, verified results, and presented the paper and main replication.
+- Ziwang Zhou (周子旺, 2260031698) prepared the data and matched models, implemented the batched pipeline and extensions, ran every RTX 3060 experiment including checkpoint restarts, and presented the shortcut and width studies.
+
+OpenAI Codex assisted with the parallel runs, scripting, checks, plots, statistics and English writing. Model errors come from the stored experiment records.
+
+## Code provenance
+
+The group extended [5ba56e9](https://github.com/NUEX863/resnet-cifar10-replication/tree/5ba56e9) in [db3310f](https://github.com/NUEX863/resnet-cifar10-replication/commit/db3310f), changing `src/resnet.py` and adding [the license](src/LICENSE.akamaster) for [Idelbayev’s PyTorch reference](https://github.com/akamaster/pytorch_resnet_cifar10). The data pipeline uses `src/data.py` and `scripts/prepare_data.py`. The two original trainers are `scripts/train_comparison.py` and `scripts/zhou_cifar10_experiment.py`. Seed 1 records come from [33b1d00](https://github.com/NUEX863/resnet-cifar10-replication/tree/33b1d00/results/seed1). The added scripts are `train_paired_5080.py`, `pace_paired_5080.py`, `check_final.py` and `verify_results.py` in `scripts/`. See [WRN sources and license](references/wrn_original) for the width study.
+
+## Weekly progress
 
 **2–8 November 2026**
 
@@ -56,11 +114,13 @@ Implemented the ResNet-18, ResNet-34, ResNet-50, ResNet-101 and ResNet-152 model
 
 Implemented the CIFAR-10 ResNet-34 A/B/C models in `src/resnet34_shortcuts.py` and the sequential training and evaluation script `scripts/train_resnet34_abc.py`. The implementation matches the main-branch initial parameters and data random seeds across the three models, records Top-1 and Top-5 errors on the full training and test sets, and saves model, optimizer and random-generator states for checkpoint recovery. Added executable checks for shortcut behavior, shared initialization, error-rate calculation and checkpoint recovery, together with the [run instructions](docs/RESNET34_ABC_RUN.md).
 
+Resumed all four RTX 3060 baselines from the epoch 90 checkpoints, completed 64,000 updates per model and started the RTX 3060 ResNet-34 A/B/C comparison.
+
 **李霄汉（2260031896）**
 
-Checked the model and training implementations and ran the numerical checks on an RTX 3060 Laptop GPU. Verified forward and backward computations, output dimensions and parameter counts for the model family. Checked the three ResNet-34 shortcut variants with synthetic batches of 128 images and verified that checkpoint recovery reproduces an uninterrupted synthetic training run. Recorded the [model-family checks](results/resnet_family_checks.json) and [A/B/C checks](results/resnet34_abc_checks.json).
+Reviewed the model and training code, including the forward and backward checks, parameter counts and checkpoint recovery. See the [model-family checks](results/resnet_family_checks.json) and [A/B/C checks](results/resnet34_abc_checks.json) from Zhou’s RTX 3060 runs.
 
-Continued the four-model CIFAR-10 experiment from its saved checkpoints and completed 64,000 parameter updates for Plain-20, Plain-56, ResNet-20 and ResNet-56. Recorded full training-set and test-set evaluations, retained the per-model configurations and epoch histories, and produced the final comparison curves and error tables. Started the CIFAR-10 ResNet-34 shortcut comparison using the shared A/B/C training configuration and checkpoint recording.
+Completed the four-model RTX 5080 comparison with seed 1. Retained the configuration, full training and test evaluations and final checkpoints for each model.
 
 **Model configurations**
 
@@ -102,9 +162,11 @@ At the shared budget of 64,000 updates, increasing the plain network depth from 
 
 Developed `scripts/plot_resnet34_abc.py` to compare the completed ResNet-34 A/B/C experiments. The script checks consistency between the saved configurations, epoch histories, final summaries and error counts before producing the figures. Added separate Top-1 and Top-5 panels for the final test errors, with error percentages and incorrect-image counts, and training-process plots showing both epochs and parameter updates. Saved the figures in PNG and SVG formats and compiled the results and conclusions below.
 
+Ran all three ResNet-34 variants on the RTX 3060 through 64,000 updates each and recorded 164 evaluations per run, including the final partial epoch.
+
 **李霄汉（2260031896）**
 
-Checked the A/B/C implementations and completed the three CIFAR-10 training runs. Each model reached 64,000 parameter updates with 164 recorded epoch evaluations, including the final partial epoch at the update limit. Recorded Top-1 and Top-5 errors on all 50,000 training images and 10,000 test images, together with model configurations, parameter counts, epoch histories and final summaries. Checked that the three runs used matching training settings and that the reported percentages agree with the recorded incorrect-image counts.
+Reviewed the A/B/C implementations and checked the saved settings, parameter counts and Top-1 and Top-5 percentages against the incorrect-image counts.
 
 **Experiment configuration**
 
@@ -136,9 +198,11 @@ Compared with B, C used 919,168 additional parameters and reduced Top-1 error by
 
 Implemented the Wide Residual Network model, CIFAR-10 input pipeline, training configuration, checkpoint recovery and result-reporting scripts. Prepared the completed WRN-16-2, WRN-16-4 and WRN-16-6 comparisons using B(3,3) preactivation blocks without dropout. Matched the input preprocessing, optimizer, learning-rate schedule, update budget and random seed to the existing ResNet-20 and ResNet-56 experiments. Compiled the final test-error and parameter-count comparison, generated paired learning-curve figures, and analyzed the accuracy and computational cost of increasing width.
 
+Ran all three WRN variants on the RTX 3060 for 64,000 updates each, saving checkpoints, training histories, runtimes and evaluation results.
+
 **李霄汉（2260031896）**
 
-Checked the WRN implementation and experiment configuration and completed the WRN-16-2, WRN-16-4 and WRN-16-6 runs on the RTX 3060 Laptop GPU. Each model completed 64,000 parameter updates, covering 163 full epochs and part of epoch 164. Recorded evaluations of all 50,000 training images and 10,000 test images, together with configurations, epoch histories, parameter counts, runtime measurements and checkpoints. Checked the final incorrect-image counts and consolidated the measured results for the group comparison.
+Reviewed the WRN implementation and experiment configuration, checked the final error counts and consolidated the comparison.
 
 **Extension configuration**
 

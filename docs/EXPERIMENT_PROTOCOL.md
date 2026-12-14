@@ -3,9 +3,7 @@
 This experiment uses the four unchanged model factories from main commit
 `db3310f`: Plain-20, Plain-56, ResNet-20 and ResNet-56. Equal-depth pairs
 have identical initial state dictionaries with seed 1. Data order and random
-augmentation are seeded separately and reset for each model. The controlled
-comparison uses one seed initially; the project's three-seed baseline and
-independent extension remain separate work.
+augmentation are seeded separately and reset for each model. The original single-seed comparison has been extended to three seeds on the RTX 5080. The RTX 3060 seed 1 runs remain separate. For new experiments, follow the [current commands](../README.md#reproduce-the-main-experiment). The historical settings and checks below describe the original seed 1 implementation.
 
 ## Fixed protocol
 
@@ -34,30 +32,13 @@ semantics. It does not claim bitwise reproduction of the original Caffe run.
 Table 6 reports ResNet-20 test error 8.75% and ResNet-56 6.97%; those are
 reference values, never substitutes for local measurements.
 
-## Commands (PowerShell, repository root)
+## Measurement records
 
-```powershell
-$python = 'D:/codex/envs/resnet-cifar10/python.exe'
-& $python -m scripts.prepare_data --data-dir D:/codex/datasets/cifar10
-# One full epoch per model: pipeline and throughput check, not final evidence.
-& $python -m scripts.train_comparison --output results/smoke-seed1 --stop-after-epochs 1
-# Full comparison. --resume also works for a fresh directory.
-& $python -m scripts.train_comparison --output results/seed1 --resume
-# Optional: run the full suite, then commit/push only its result directory.
-./scripts/run_comparison.ps1 -PushResults -GitProxy 'http://127.0.0.1:7897'
-```
+The 5080 seed 1 run used training revision ba7b039 and was archived in 33b1d00. The new runs retained that base checkout plus the [recorded paired trainer](https://github.com/NUEX863/resnet-cifar10-replication/tree/a03ca957b415dd98c24fcb85fcdbf9343d5d0b2e/scripts). The trainer checksum in each configuration identifies those bytes, including original line endings. The paired scripts at the branch tip use repository-relative data and new output locations. The original configuration paths are metadata from the measurement machines.
 
-`--data-dir`, `--checkpoints`, `--workers`, `--models` and `--seed` are configurable.
-Use a new output directory for a changed protocol. Do not run two processes
-against the same output directory. Checkpoint loading is only for locally
-generated, trusted files (`torch.load` uses pickle).
+The seed 2 and 3 scripts reproduce the shuffled sample order and four augmentation random streams for each respective seed. Paired checkpoints contain distinct network, optimizer and loader states. The paced wrapper adds idle time between batches. The reported seeds used the original paired script until ResNet-20 epoch 67, then resumed under the wrapper. Timing includes those pauses. The first seven serial Plain-20 epochs for seed 2 were validation only.
 
-Each model produces `config.json`, `history.json` and, only after its budget
-is exhausted, `complete.json`. The root produces `comparison.png`,
-`summary.csv`, and `status.json`. Partial plots and summaries are explicitly
-provisional. `RESULTS.md` is generated once all four models finish. Local
-checkpoints and datasets are excluded from Git; only code, configuration,
-metrics and figures are suitable for upload.
+The original test loader reproduced all 12 error counts. The audit files contain checkpoint hashes, joint test counts and per-class errors. We exclude model weights and datasets from version control.
 
 ## Interpretation
 
